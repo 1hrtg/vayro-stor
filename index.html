@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VAYRO STOR - Diamantes Free Fire</title>
+  <style>
+    :root {
+      --gold: #ffb347;
+      --orange: #ff7300;
+      --green: #25d366;
+      --ink: #fff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: Segoe UI, system-ui, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    }
+    .screen { width: 100%; max-width: 420px; padding: 20px; text-align: center; }
+    .view { animation: fade .35s ease; }
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: none; }
+    }
+    .hidden { display: none !important; }
+    .logo-mark {
+      width: 180px;
+      height: 180px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 18px;
+      border: 2px solid rgba(255, 179, 71, .65);
+      border-radius: 28px;
+      background: rgba(255,255,255,.08);
+      box-shadow: 0 14px 40px rgba(0,0,0,.35);
+      font-size: 56px;
+      font-weight: 900;
+      letter-spacing: -4px;
+      color: var(--gold);
+    }
+    h1 { margin: 8px 0 6px; color: var(--gold); font-size: 1.55rem; }
+    .subtitle { margin: 0 0 18px; opacity: .85; }
+    .status {
+      display: inline-block;
+      margin: 16px 0 22px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .available { color: #66f0a0; border: 1px solid #22c55e; background: rgba(34,197,94,.12); }
+    .unavailable { color: #ff7b7b; border: 1px solid #ff4d4d; background: rgba(255,77,77,.12); }
+    button {
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+    }
+    .primary {
+      width: 100%;
+      padding: 15px 22px;
+      border-radius: 999px;
+      color: white;
+      background: linear-gradient(90deg, var(--orange), var(--gold));
+      box-shadow: 0 8px 24px rgba(255,115,0,.35);
+    }
+    .primary.big { width: auto; min-width: 220px; font-size: 1.25rem; }
+    .secondary {
+      margin-top: 18px;
+      padding: 10px 22px;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 999px;
+      color: white;
+      background: transparent;
+    }
+    .methods { display: flex; gap: 8px; margin: 16px 0; }
+    .method {
+      flex: 1;
+      padding: 11px 8px;
+      border: 1px solid rgba(255,179,71,.45);
+      border-radius: 12px;
+      color: white;
+      background: transparent;
+    }
+    .method.active { border-color: transparent; background: linear-gradient(90deg, var(--orange), var(--gold)); }
+    .list { display: none; }
+    .list.active { display: block; }
+    .product, .card {
+      margin: 10px 0;
+      padding: 14px;
+      border: 1px solid rgba(255,179,71,.25);
+      border-radius: 14px;
+      background: rgba(255,255,255,.08);
+    }
+    .product { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; }
+    .diamonds { display: block; font-size: 1.05rem; }
+    .price { color: var(--gold); font-weight: 700; }
+    .buy { padding: 10px 14px; border-radius: 10px; color: white; background: linear-gradient(90deg, var(--orange), var(--gold)); }
+    .card { text-align: left; }
+    .card h3 { margin: 0 0 10px; color: var(--gold); }
+    .card p { margin: 6px 0; line-height: 1.4; }
+    .selected { margin: 12px 0; padding: 12px; border-radius: 12px; background: rgba(255,179,71,.14); font-weight: 700; }
+    input {
+      width: 100%;
+      margin: 10px 0;
+      padding: 12px;
+      border: 0;
+      border-radius: 10px;
+      text-align: center;
+      font: inherit;
+    }
+    .admin { margin-top: 24px; }
+    .toggle { margin-top: 12px; background: #20b85a; }
+    .toggle.off { background: #d83b3b; }
+    .link-admin {
+      display: inline-block;
+      margin-top: 22px;
+      border: 0;
+      color: white;
+      opacity: .5;
+      background: none;
+      text-decoration: underline;
+    }
+    .whatsapp {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 56px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: white;
+      background: var(--green);
+      box-shadow: 0 5px 18px rgba(37,211,102,.48);
+      text-decoration: none;
+      font-size: 25px;
+    }
+  </style>
+</head>
+<body>
+  <main class="screen">
+    <section id="inicio" class="view">
+      <div class="logo-mark">VS</div>
+      <h1>VAYRO STOR</h1>
+      <p class="subtitle">Diamantes Free Fire</p>
+      <div id="estado-inicio" class="status available">Disponible</div>
+      <br>
+      <button class="primary big" onclick="mostrarPrecios()">ENTRAR</button>
+      <br>
+      <button class="link-admin" onclick="mostrarAdmin()">Admin</button>
+    </section>
+
+    <section id="precios" class="view hidden">
+      <h1>Elige tu método de pago</h1>
+      <div class="methods">
+        <button class="method active" onclick="cambiarMetodo('saldo', this)">Saldo</button>
+        <button class="method" onclick="cambiarMetodo('transferencia', this)">Transferencia</button>
+      </div>
+
+      <div id="lista-saldo" class="list active">
+        <div class="product"><div><span class="diamonds">110 Diamantes</span><span class="price">300 saldo</span></div><button class="buy" onclick="irAPago('110 Diamantes','300 saldo')">Comprar</button></div>
+        <div class="product"><div><span class="diamonds">341 Diamantes</span><span class="price">700 saldo</span></div><button class="buy" onclick="irAPago('341 Diamantes','700 saldo')">Comprar</button></div>
+        <div class="product"><div><span class="diamonds">572 Diamantes</span><span class="price">1100 saldo</span></div><button class="buy" onclick="irAPago('572 Diamantes','1100 saldo')">Comprar</button></div>
+        <div class="product"><div><span class="diamonds">1166 Diamantes</span><span class="price">2100 saldo</span></div><button class="buy" onclick="irAPago('1166 Diamantes','2100 saldo')">Comprar</button></div>
+        <div class="product"><div><span class="diamonds">2398 Diamantes</span><span class="price">4100 saldo</span></div><button class="buy" onclick="irAPago('2398 Diamantes','4100 saldo')">Comprar</button></div>
+        <div class="product"><div><span class="diamonds">6160 Diamantes</span><span class="price">10000 saldo</span></div><button class="buy" onclick="irAPago('6160 Diamantes','10000 saldo')">Comprar</button></div>
+      </div>
+
+      <div id="lista-transferencia" class="list">
+        <div class="product"><div><span class="diamonds">110 Diamantes</span><span class="price">1050</span></div><button class="buy" onclick="irAPago('110 Diamantes','1050')">Comprar</button></div>
+        <div class="product"><div><span class="diamonds">341 Diamantes</span><span class="price">3000</span></div><button class="buy" onclick="irAPago('341 Diamantes','3000')">Comprar</button></div>
+        <div class="product"><div><span class="diamonds">572 Diamantes</span><span class="price">5000</span></div><button class="buy" onclick="irAPago('572 Diamantes','5000')">Comprar</button></div>
+        <div class="product"><div><span class="diamonds">1166 Diamantes</span><span class="price">9800</span></div><button class="buy" onclick="irAPago('1166 Diamantes','9800')">Comprar</button></div>
+        <div class="product"><div><span class="diamonds">2398 Diamantes</span><span class="price">18500</span></div><button class="buy" onclick="irAPago('2398 Diamantes','18500')">Comprar</button></div>
+        <div class="product"><div><span class="diamonds">6160 Diamantes</span><span class="price">47000</span></div><button class="buy" onclick="irAPago('6160 Diamantes','47000')">Comprar</button></div>
+      </div>
+      <button class="secondary" onclick="volverInicio()">← Volver</button>
+    </section>
+
+    <section id="pago" class="view hidden">
+      <h1>Datos para el pago</h1>
+      <div id="paquete-info" class="selected">—</div>
+      <div class="card">
+        <h3>Confirmación del pago</h3>
+        <p>Solicita los datos actuales de pago directamente al vendedor por WhatsApp.</p>
+        <p><strong>No envíes capturas ni datos de tarjeta por esta página.</strong></p>
+      </div>
+      <button class="primary" onclick="document.getElementById('form-id').classList.remove('hidden')">Ya envié el comprobante</button>
+
+      <div id="form-id" class="hidden">
+        <div class="card">
+          <h3>Ingresa tu ID de Free Fire</h3>
+          <input type="text" id="player-id" inputmode="numeric" placeholder="Tu ID de Free Fire">
+          <button class="primary" onclick="enviarID()">Enviar ID</button>
+        </div>
+        <p id="msg-id" class="hidden" style="color:#66f0a0;font-weight:700">ID recibido. Confirma el pago por WhatsApp.</p>
+      </div>
+      <button class="secondary" onclick="volverPrecios()">← Volver a precios</button>
+    </section>
+
+    <section id="admin" class="view hidden">
+      <h1>Panel Admin</h1>
+      <div id="login-admin" class="card">
+        <p>Escribe tu clave administrativa</p>
+        <input type="password" id="clave-admin" placeholder="Clave">
+        <button class="primary" onclick="verificarAdmin()">Entrar</button>
+      </div>
+      <div id="panel-admin" class="card hidden">
+        <p>Estado actual de la tienda</p>
+        <button id="btn-toggle" class="primary toggle" onclick="cambiarEstado()">Disponible</button>
+      </div>
+      <button class="secondary" onclick="volverInicio()">← Volver</button>
+    </section>
+  </main>
+
+  <a class="whatsapp" href="https://wa.me/54887395" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">💬</a>
+
+  <script>
+    let disponible = localStorage.getItem('tienda_disponible') !== 'false';
+    actualizarEstado();
+
+    function actualizarEstado() {
+      const status = document.getElementById('estado-inicio');
+      const button = document.getElementById('btn-toggle');
+      status.textContent = disponible ? 'Disponible' : 'No disponible';
+      status.className = 'status ' + (disponible ? 'available' : 'unavailable');
+      if (button) {
+        button.textContent = disponible ? 'Disponible' : 'No disponible';
+        button.className = 'primary toggle' + (disponible ? '' : ' off');
+      }
+    }
+
+    function mostrar(viewId) {
+      ['inicio', 'precios', 'pago', 'admin'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      document.getElementById(viewId).classList.remove('hidden');
+    }
+    function mostrarPrecios() {
+      if (!disponible) {
+        alert('La tienda está no disponible en este momento.');
+        return;
+      }
+      mostrar('precios');
+    }
+    function volverInicio() {
+      mostrar('inicio');
+      document.getElementById('login-admin').classList.remove('hidden');
+      document.getElementById('panel-admin').classList.add('hidden');
+      document.getElementById('clave-admin').value = '';
+      actualizarEstado();
+    }
+    function volverPrecios() { mostrar('precios'); }
+    function cambiarMetodo(metodo, button) {
+      document.querySelectorAll('.method').forEach(el => el.classList.remove('active'));
+      button.classList.add('active');
+      document.querySelectorAll('.list').forEach(el => el.classList.remove('active'));
+      document.getElementById('lista-' + metodo).classList.add('active');
+    }
+    function irAPago(paquete, precio) {
+      document.getElementById('paquete-info').textContent = paquete + ' — ' + precio;
+      document.getElementById('form-id').classList.add('hidden');
+      document.getElementById('msg-id').classList.add('hidden');
+      document.getElementById('player-id').disabled = false;
+      document.getElementById('player-id').value = '';
+      mostrar('pago');
+    }
+    function enviarID() {
+      const id = document.getElementById('player-id').value.trim();
+      if (!/^\d{5,12}$/.test(id)) {
+        alert('Por favor escribe un ID válido.');
+        return;
+      }
+      document.getElementById('msg-id').classList.remove('hidden');
+      document.getElementById('player-id').disabled = true;
+    }
+    function mostrarAdmin() { mostrar('admin'); }
+    function verificarAdmin() {
+      const clave = document.getElementById('clave-admin').value;
+      if (clave === '54887395') {
+        document.getElementById('login-admin').classList.add('hidden');
+        document.getElementById('panel-admin').classList.remove('hidden');
+        actualizarEstado();
+      } else {
+        alert('Clave incorrecta');
+      }
+    }
+    function cambiarEstado() {
+      disponible = !disponible;
+      localStorage.setItem('tienda_disponible', disponible);
+      actualizarEstado();
+    }
+  </script>
+</body>
+</html>
