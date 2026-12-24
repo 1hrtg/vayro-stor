@@ -196,6 +196,7 @@
         <p>Solicita los datos actuales de pago directamente al vendedor por WhatsApp.</p>
         <p><strong>No envíes capturas ni datos de tarjeta por esta página.</strong></p>
       </div>
+      <button class="primary" style="margin-bottom:10px" onclick="enviarFotoWhatsApp()">Enviar foto de transferencia por WhatsApp</button>
       <button class="primary" onclick="document.getElementById('form-id').classList.remove('hidden')">Ya envié el comprobante</button>
 
       <div id="form-id" class="hidden">
@@ -287,10 +288,18 @@
       );
       window.open('https://wa.me/5354887395?text=' + mensaje, '_blank', 'noopener');
     }
+    function enviarFotoWhatsApp() {
+      const paquete = document.getElementById('paquete-info').textContent;
+      const mensaje = encodeURIComponent(
+        'Hola, quiero enviar la foto de la transferencia de mi compra: ' + paquete +
+        '. Abriré el chat para adjuntar la foto.'
+      );
+      window.open('https://wa.me/5354887395?text=' + mensaje, '_blank', 'noopener');
+    }
     function mostrarAdmin() { mostrar('admin'); }
     function verificarAdmin() {
       const clave = document.getElementById('clave-admin').value;
-      if (clave === '54887395') {
+      if (clave === '12344321') {
         document.getElementById('login-admin').classList.add('hidden');
         document.getElementById('panel-admin').classList.remove('hidden');
         actualizarEstado();
