@@ -218,7 +218,7 @@
     </section>
   </main>
 
-  <a class="whatsapp" href="https://wa.me/54887395" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">💬</a>
+  <a class="whatsapp" href="https://wa.me/5354887395" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">💬</a>
 
   <script>
     let disponible = localStorage.getItem('tienda_disponible') !== 'false';
@@ -276,6 +276,10 @@
       }
       document.getElementById('msg-id').classList.remove('hidden');
       document.getElementById('player-id').disabled = true;
+      const mensaje = encodeURIComponent(
+        'Hola, ya realicé el pago. Mi ID de Free Fire es: ' + id
+      );
+      window.open('https://wa.me/5354887395?text=' + mensaje, '_blank', 'noopener');
     }
     function mostrarAdmin() { mostrar('admin'); }
     function verificarAdmin() {
